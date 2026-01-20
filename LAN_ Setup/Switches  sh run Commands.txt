@@ -1,0 +1,51 @@
+Switch 1 sh run Commands 
+interface Vlan1
+ ip address 192.168.240.29 255.255.255.224
+!
+ip default-gateway 192.168.240.30
+!
+!
+!
+!
+line con 0
+ password cisco
+ login
+!
+line vty 0 4
+ password cisco
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end
+
+
+
+
+Switch 2 sh run commands 
+
+interface Vlan1
+ ip address 192.168.240.45 255.255.255.240
+!
+ip default-gateway 192.168.240.46
+!
+!
+!
+!
+line con 0
+ password cisco
+ login
+!
+line vty 0 4
+ password cisco
+ login
+line vty 5 15
+ login
+!
+!
+!
+!
+end

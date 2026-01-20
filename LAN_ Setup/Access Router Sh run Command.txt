@@ -1,0 +1,11 @@
+Access Router Sh run LAN/WAN Commands 
+interface GigabitEthernet0/0
+ ip address 192.168.240.30 255.255.255.224
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ ip address 192.168.240.46 255.255.255.240
+ duplex auto
+ speed auto
+

@@ -1,0 +1,16 @@
+GRE Tunnel
+commands sh run 
+In Access Router
+interface Tunnel1
+ ip address 2.2.2.1 255.255.255.252
+ mtu 1476
+ tunnel source Serial0/0/0
+ tunnel destination 1.1.1.10
+
+
+  In Remote Router
+interface Tunnel1
+ ip address 2.2.2.2 255.255.255.252
+ mtu 1476
+ tunnel source Serial0/0/0
+ tunnel destination 1.1.1.1

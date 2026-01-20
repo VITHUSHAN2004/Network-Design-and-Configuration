@@ -1,0 +1,11 @@
+Access router for OSPF 
+interface Serial0/1/1
+ ip address 192.168.150.245 255.255.255.252
+ clock rate 2000000
+
+router ospf 1
+ router-id 1.1.1.1
+ log-adjacency-changes
+ network 192.168.150.244 0.0.0.3 area 0
+ network 192.168.240.0 0.0.0.31 area 0
+ network 192.168.240.32 0.0.0.15 area 0

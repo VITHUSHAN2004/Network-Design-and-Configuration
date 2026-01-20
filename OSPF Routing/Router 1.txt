@@ -1,0 +1,122 @@
+Router 1 
+Sh run Commands 
+R7>en
+Password: 
+R7#
+R7#
+R7#sh run
+Building configuration...
+
+Current configuration : 1298 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R7
+!
+!
+!
+enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO1941/K9 sn FTX15249DB6-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ ip address 192.168.150.62 255.255.255.192
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/0/0
+ ip address 192.168.150.249 255.255.255.252
+ clock rate 2000000
+!
+interface Serial0/0/1
+ ip address 192.168.150.253 255.255.255.252
+ clock rate 2000000
+!
+interface Serial0/1/0
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Serial0/1/1
+ ip address 192.168.150.246 255.255.255.252
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ router-id 7.7.7.7
+ log-adjacency-changes
+ network 192.168.150.0 0.0.0.63 area 0
+ network 192.168.150.244 0.0.0.3 area 0
+ network 192.168.150.248 0.0.0.3 area 0
+ network 192.168.150.252 0.0.0.3 area 0
+!
+router rip
+!
+ip classless
+ip route 0.0.0.0 0.0.0.0 Serial0/1/1 
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ password cisco
+ login
+!
+line aux 0
+!
+line vty 0 4
+ password cisco
+ login
+!
+!
+!
+end
+
+
+R7# 

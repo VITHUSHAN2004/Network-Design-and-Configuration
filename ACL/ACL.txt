@@ -1,0 +1,22 @@
+ACL 
+show ip access-lists
+
+ ip access-list standard NAT-ACL
+permit 10.0.0.0 0.0.0.255
+ip access-list extended ACL-VLAN10
+permit tcp 10.0.0.0 0.0.0.31 any eq www
+permit tcp 10.0.0.0 0.0.0.31 any eq domain
+permit udp 10.0.0.0 0.0.0.31 any eq domain
+permit udp any eq bootpc any eq bootps
+ip access-list extended ACL-VLAN20
+permit tcp 10.0.0.64 0.0.0.15 any eq www
+permit tcp 10.0.0.64 0.0.0.15 any eq domain
+permit udp 10.0.0.64 0.0.0.15 any eq domain
+ip access-list extended ACL-VLAN30
+permit tcp 10.0.0.32 0.0.0.31 any eq www
+permit tcp 10.0.0.32 0.0.0.31 any eq domain
+permit udp 10.0.0.32 0.0.0.31 any eq domain
+deny ip host 10.0.0.34 any
+permit icmp any any echo
+ip access-list extended ACL-VLAN99
+permit tcp 10.0.0.80 0.0.0.7 any eq www

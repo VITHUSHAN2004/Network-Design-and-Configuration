@@ -1,0 +1,207 @@
+Full Access Router 
+sh run full output for Access Router 
+ccess>en
+Password: 
+Access#
+Access#
+Access#
+Access#sh run
+Building configuration...
+
+Current configuration : 3837 bytes
+!
+version 15.1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+no service password-encryption
+!
+hostname Access
+!
+!
+!
+enable secret 5 $1$mERr$9cTjUIEqNGurQiFU.ZeCi1
+!
+!
+ip dhcp excluded-address 10.0.0.11
+ip dhcp excluded-address 10.0.0.1 10.0.0.5
+ip dhcp excluded-address 10.0.0.65 10.0.0.70
+ip dhcp excluded-address 10.0.0.33 10.0.0.38
+!
+ip dhcp pool VLAN10-pool
+ network 10.0.0.0 255.255.255.224
+ default-router 10.0.0.1
+ dns-server 172.20.0.2
+ domain-name vithu.com
+ip dhcp pool VLAN20-pool
+ network 10.0.0.64 255.255.255.240
+ default-router 10.0.0.65
+ dns-server 172.20.0.2
+ domain-name vithu.com
+ip dhcp pool VLAN30-pool
+ network 10.0.0.32 255.255.255.224
+ default-router 10.0.0.33
+ dns-server 172.20.0.2
+ domain-name vithu.com
+!
+!
+!
+no ip cef
+ipv6 unicast-routing
+!
+no ipv6 cef
+!
+!
+!
+!
+license udi pid CISCO1941/K9 sn FTX152448KR-
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface Tunnel1
+ ip address 2.2.2.1 255.255.255.252
+ mtu 1476
+ tunnel source Serial0/0/0
+ tunnel destination 1.1.1.10
+!
+!
+interface GigabitEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0.10
+ encapsulation dot1Q 10
+ ip address 10.0.0.1 255.255.255.224
+ ip nat inside
+ ip access-group ACL-VLAN10 in
+!
+interface GigabitEthernet0/0.20
+ encapsulation dot1Q 20
+ ip address 10.0.0.65 255.255.255.240
+ ip helper-address 172.20.0.2
+ ip nat inside
+!
+interface GigabitEthernet0/0.30
+ encapsulation dot1Q 30
+ ip address 10.0.0.33 255.255.255.224
+ ip nat inside
+ ip access-group 10 in
+!
+interface GigabitEthernet0/0.99
+ encapsulation dot1Q 99
+ ip address 10.0.0.81 255.255.255.248
+ ip nat inside
+!
+interface GigabitEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+ shutdown
+!
+interface Serial0/0/0
+ ip address 1.1.1.1 255.255.255.252
+ ip nat outside
+!
+interface Serial0/0/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Serial0/1/0
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Serial0/1/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+router ospf 1
+ log-adjacency-changes
+ network 1.1.1.0 0.0.0.3 area 0
+ network 2.2.2.0 0.0.0.3 area 0
+!
+ipv6 router ospf 1
+ log-adjacency-changes
+!
+ip nat inside source list NAT-ACL interface Serial0/0/0 overload
+ip nat inside source static tcp 10.0.0.2 80 1.1.1.1 8080 
+ip classless
+ip route 172.168.0.0 255.255.255.0 2.2.2.2 
+!
+ip flow-export version 9
+!
+!
+ip access-list standard NAT-ACL
+ permit 10.0.0.0 0.0.0.255
+ip access-list extended ACL-VLAN99
+ permit tcp 10.0.0.80 0.0.0.7 any eq www
+ permit ip 10.0.0.80 0.0.0.7 172.16.1.0 0.0.0.255
+ permit ip 10.0.0.80 0.0.0.7 192.16.1.0 0.0.0.63
+ip access-list extended ACL-VLAN20
+ permit tcp 10.0.0.64 0.0.0.15 any eq www
+ permit udp 10.0.0.64 0.0.0.15 host 172.20.0.2 eq domain
+ permit tcp 10.0.0.64 0.0.0.15 host 172.20.0.2 eq domain
+ permit ip 10.0.0.64 0.0.0.15 10.0.0.0 0.0.0.255
+ permit ip 10.0.0.64 0.0.0.15 172.168.0.0 0.0.0.127
+ permit udp any eq bootpc any eq bootps
+ip access-list extended ACL-VLAN30
+ permit ip 10.0.0.32 0.0.0.31 10.0.0.0 0.0.0.255
+ permit ip 10.0.0.32 0.0.0.31 172.168.0.0 0.0.0.127
+ deny ip host 10.0.0.34 any
+ permit tcp 10.0.0.32 0.0.0.31 any eq www
+ permit udp 10.0.0.32 0.0.0.31 host 172.20.0.2 eq domain
+ permit tcp 10.0.0.32 0.0.0.31 host 172.20.0.2 eq domain
+ permit udp any eq bootpc any eq bootps
+ permit icmp any any
+ip access-list extended ACL-VLAN10
+ permit tcp 10.0.0.0 0.0.0.31 any eq www
+ permit udp 10.0.0.0 0.0.0.31 host 172.20.0.2 eq domain
+ permit tcp 10.0.0.0 0.0.0.31 host 172.20.0.2 eq domain
+ permit ip 10.0.0.0 0.0.0.31 10.0.0.0 0.0.0.255
+ permit ip 10.0.0.0 0.0.0.31 172.168.0.0 0.0.0.127
+ permit udp any eq bootpc any eq bootps
+ permit tcp host 10.0.0.2 eq www any
+!
+!
+!
+!
+!
+line con 0
+ password cisco
+ login
+!
+line aux 0
+!
+line vty 0 4
+ password cisco
+ login
+!
+!
+!
+end
+
+
+Access#

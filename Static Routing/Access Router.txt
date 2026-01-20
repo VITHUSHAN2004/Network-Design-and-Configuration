@@ -1,0 +1,12 @@
+Access Router 
+sh run command 
+interface Serial0/0/0
+ ip address 172.17.170.254 255.255.255.252
+ clock rate 2000000
+
+ip classless
+ip route 172.17.170.0 255.255.255.128 Serial0/0/0 
+ip route 172.17.170.128 255.255.255.192 Serial0/0/0 
+ip route 172.17.170.248 255.255.255.252 Serial0/0/0 
+ip route 192.168.240.0 255.255.255.224 Serial0/0/0 
+ip route 192.168.240.32 255.255.255.240 Serial0/0/0 
